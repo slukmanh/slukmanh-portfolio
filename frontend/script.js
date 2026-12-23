@@ -48,29 +48,6 @@
         });
     }
 
-    function setupRevealMotion() {
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const elements = document.querySelectorAll('.home-section, .project-card, .post-card, main > article, main > .prose, .systems-panel');
-        if (reduced || !('IntersectionObserver' in window)) return;
-        const observer = new IntersectionObserver(
-            function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-revealed');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.08 }
-        );
-        elements.forEach(function (el) {
-            if (el.getBoundingClientRect().top > window.innerHeight) {
-                el.classList.add('reveal-ready');
-                observer.observe(el);
-            }
-        });
-    }
-
     function setupCopyUrl() {
         const copyButton = document.querySelector('.copy-url-button');
         if (!copyButton || !navigator.clipboard) return;
@@ -114,7 +91,6 @@
     document.addEventListener('DOMContentLoaded', function () {
         setupThemeToggle();
         setupMenuToggle();
-        setupRevealMotion();
         setupCopyUrl();
         loadVisitorCount();
     });
