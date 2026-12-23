@@ -64,57 +64,6 @@
         });
     }
 
-    function setupContactForm() {
-        const form = document.getElementById('contact-form');
-        const statusEl = document.getElementById('contact-status');
-        if (!form) return;
-        form.addEventListener('submit', async function (event) {
-            if (window.location.protocol === 'file:') {
-                return;
-            }
-            event.preventDefault();
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalLabel = submitBtn ? submitBtn.textContent : 'Send Message';
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Sending...';
-            }
-            if (statusEl) {
-                statusEl.textContent = '';
-            }
-            try {
-                const email = 'sayyidlukmanulhakeemk@gmail.com';
-                const response = await fetch('https://formsubmit.co/ajax/' + email, {
-                    method: 'POST',
-                    headers: { Accept: 'application/json' },
-                    body: new FormData(form)
-                });
-                const result = await response.json().catch(function () {
-                    return {};
-                });
-                if (response.ok && (result.success === 'true' || result.success === true || !result.message)) {
-                    form.reset();
-                    if (statusEl) {
-                        statusEl.textContent = 'Message sent — thank you!';
-                    }
-                } else {
-                    if (statusEl) {
-                        statusEl.textContent = result.message || 'Could not send message. Please email directly.';
-                    }
-                }
-            } catch {
-                if (statusEl) {
-                    statusEl.textContent = 'Network error. Please email sayyidlukmanulhakeemk@gmail.com directly.';
-                }
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = originalLabel;
-                }
-            }
-        });
-    }
-
     // Phase 3/4 stub: replace VISITOR_API_URL with your AWS API Gateway endpoint later.
     const VISITOR_API_URL = '';
 
@@ -143,7 +92,6 @@
         setupThemeToggle();
         setupMenuToggle();
         setupCopyUrl();
-        setupContactForm();
         loadVisitorCount();
     });
 })();
